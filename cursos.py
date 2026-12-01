@@ -328,7 +328,7 @@ def associa_cursos(nav, login_cpf):
         espera = WebDriverWait(nav, 20)
         time.sleep(5)
         associar_usuario = espera.until(ec.presence_of_element_located((By.XPATH,
-            '/html/body/div[1]/div[3]/div/div[4]/div/div/div/div/div/div/div/div/div[2]/div[4]/div[1]/a')))
+            '/html/body/div[1]/div[3]/div/div/div[4]/div/div/div/div/div/div/div/div/div[2]/div[4]/div[1]/a')))
         associar_usuario.click()
         busca_usuario = espera.until(ec.presence_of_element_located(("id", "input_search_field")))
         busca_usuario.send_keys(login_cpf)

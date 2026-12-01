@@ -111,7 +111,8 @@ def usuario_existe(nav, espera, login_cpf):
     # Acessa tela de usuários
     administracao = espera.until(ec.presence_of_element_located(("id", "btn_toggle_dropdown_menu_module-users")))
     administracao.click()
-    nav.find_element("id", "menu_item_link-users-user").click()
+    usuarios = espera.until(ec.presence_of_element_located(("id", "menu_item_link-users-user")))
+    usuarios.click()
     time.sleep(2)
     # Busca pelo CPF
     campo_busca = nav.find_element("id", "input_search_field")
@@ -141,7 +142,7 @@ def form_usuario(nav, nome, login_cpf, senha_padrao, email):
         nav.find_element("id", "input_CPF").send_keys(login_cpf)
         aluno = espera.until(ec.presence_of_element_located((
             By.XPATH,
-            '/html/body/div[1]/div[3]/div/div[4]/div/div/div/div/div[2]/div/div/div[1]/div/div[1]/div/form/div/div/span/ng-include/div/div/div/span[26]/span/ng-include/span/span/div[2]/div[2]/table/tbody/tr[2]/td[1]/div/div/label'
+            '/html/body/div[1]/div[3]/div/div/div[4]/div/div/div/div/div[2]/div/div/div[1]/div/div[1]/div/form/div/div/span/ng-include/div/div/div/span[26]/span/ng-include/span/span/div[2]/div[2]/table/tbody/tr[2]/td[1]/div/div/label'
         )))
         nav.execute_script("arguments[0].scrollIntoView({block: 'center'});", aluno)
         aluno.click()
@@ -262,8 +263,8 @@ def cadastro(nav, espera, df, usuarios_pendentes, senha_padrao, caminho):
                 # Adiciona Usuário
                 logger.info(f"Usuário {nome} ({login_cpf}) não encontrado")
                 logger.info("Iniciando criação do usuário")
-                nav.find_element("id", "btn_toggle_dropdown_menu_module-users").click()
-                nav.find_element("id", "menu_item_link-users-user").click()
+                # nav.find_element("id", "btn_toggle_dropdown_menu_module-users").click()
+                # nav.find_element("id", "menu_item_link-users-user").click()
                 adiciona = espera.until(ec.presence_of_element_located(("id", "btn_add-user")))
                 adiciona.click()
                 form_usuario(nav, nome, login_cpf, senha_padrao, email)
